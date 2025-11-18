@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Troya Support - Servicios</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+
+  body {
+    margin: 0;
+    background: #0b0f1c url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Open Sans', sans-serif;
+    color: #c0eaff;
+  }
+
+  .overlay {
+    background: rgba(11, 15, 28, 0.85);
+    min-height: 100vh;
+    padding: 30px 15px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  header {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    color: #00d5ff;
+    margin-bottom: 25px;
+  }
+
+  header h1 {
+    font-size: 4rem;
+    margin: 0;
+    background: linear-gradient(90deg, #00aaff, #0099ff, #0066cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px #00caff);
+  }
+
+  header h3 {
+    font-weight: normal;
+    color: #d9d9d9;
+    letter-spacing: 5px;
+    margin-top: -10px;
+    font-size: 1.35rem;
+  }
+
+  h2.title {
+    color: #3dd0ff;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    border-bottom: 2px solid #16e1ff;
+    padding-bottom: 10px;
+    margin: 20px 0 40px;
+    font-size: 1.9rem;
+  }
+
+  .content {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .side-list {
+    width: 30%;
+  }
+
+  .side-list h3 {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: white;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .side-list ul {
+    list-style: none;
+    padding-left: 15px;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .side-list ul li {
+    margin-bottom: 8px;
+    position: relative;
+    color: #aaddff;
+  }
+
+  .side-list ul li::before {
+    content: '•';
+    color: #00e5ff;
+    position: absolute;
+    left: 0;
+    font-size: 1.2rem;
+    line-height: 1rem;
+  }
+
+  .center-icons {
+    width: 30%;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .icon-circle {
+    border: 2px solid #00e1ff;
+    border-radius: 50%;
+    width: 95px;
+    height: 95px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: default;
+    filter: drop-shadow(0 0 6px #00c9ff);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .icon-circle:hover {
+    filter: drop-shadow(0 0 18px #00ffff);
+  }
+
+  /* Íconos estilo lineal con SVG */
+  .icon-circle svg {
+    width: 54px;
+    height: 54px;
+    stroke: #00e5ff;
+    stroke-width: 2;
+    fill: none;
+  }
+
+  /* Sección de íconos pequeños abajo */
+  .small-icons {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    color: #b2f0ff;
+    font-size: 0.95rem;
+  }
+  .small-icon-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: default;
+  }
+
+  .small-icon-item svg {
+    width: 24px;
+    height: 24px;
+    stroke: #00e5ff;
+    stroke-width: 2;
+    fill: none;
+  }
+
+  footer {
+    margin-top: 60px;
+    font-weight: 700;
+    text-align: center;
+    font-size: 1rem;
+    color: #d0faff;
+    letter-spacing: 2px;
+  }
+
+  footer a {
+    color: #28eaff;
+    font-weight: 900;
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Botón WhatsApp */
+  .whatsapp-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25d366;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 22px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background-color 0.3s ease;
+    z-index: 1000;
+  }
+
+  .whatsapp-button:hover {
+    background-color: #1ebe55;
+  }
+
+  /* Icono WhatsApp dentro botón */
+  .whatsapp-icon {
+    width: 24px;
+    height: 24px;
+    fill: white;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 900px) {
+    .content {
+      flex-direction: column;
+      gap: 40px;
+    }
+    .side-list, .center-icons {
+      width: 100%;
+      text-align: center;
+    }
+    .side-list ul {
+      padding-left: 0;
+    }
+    .side-list ul li::before {
+      left: 50%;
+      transform: translateX(-160%);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="overlay">
+    <header>
+      <h1>TROYA</h1>
+      <h3>SUPPORT</h3>
+    </header>
+
+    <h2 class="title">NUESTROS SERVICIOS Y REPUESTOS</h2>
+
+    <div class="content" aria-label="Listado de servicios y repuestos">
+      <div class="side-list">
+        <h3>MANTENIMIENTO</h3>
+        <ul>
+          <li>Diagnóstico y Reparación</li>
+          <li>Optimización de Sistema</li>
+          <li>Limpieza Interna</li>
+          <li>Cambio de Pasta Térmica</li>
+          <li>Reparación de Placas</li>
+        </ul>
+      </div>
+
+      <div class="center-icons" aria-label="Iconos principales de servicios">
+        <div class="icon-circle" title="PC">
+          <svg viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round" >
+            <rect x="8" y="16" width="48" height="32" rx="2" ry="2"/>
+            <line x1="16" y1="52" x2="48" y2="52"/>
+            <line x1="32" y1="52" x2="32" y2="58"/>
+          </svg>
+        </div>
+        <div class="icon-circle" title="Consola">
+          <svg viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round" >
+            <rect x="12" y="16" width="40" height="32" rx="6" ry="6"/>
+            <circle cx="22" cy="32" r="4"/>
+            <line x1="38" y1="28" x2="46" y2="28"/>
+            <line x1="42" y1="24" x2="42" y2="32"/>
+            <line x1="38" y1="36" x2="46" y2="36"/>
+          </svg>
+        </div>
+        <div class="icon-circle" title="Impresora">
+          <svg viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round" >
+            <rect x="12" y="20" width="40" height="24" rx="2" ry="2"/>
+            <rect x="20" y="12" width="24" height="16" rx="1" ry="1"/>
+            <line x1="12" y1="44" x2="52" y2="44"/>
+            <rect x="28" y="44" width="8" height="8" rx="1" ry="1"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="side-list">
+        <h3>VENTA DE REPUESTOS</h3>
+        <ul>
+          <li>Memoria RAM (DDR4/5)</li>
+          <li>Discos SSD/NVMe)</li>
+          <li>Tarjetas Gráficas</li>
+          <li>Cartuchos y Tóners</li>
+          <li>Componentes para Consolas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="small-icons" aria-label="Características del servicio">
+      <div class="small-icon-item" title="Soporte Certificado">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12l6 6 12-12" />
+        </svg>
+        Soporte Certificado
+      </div>
+      <div class="small-icon-item" title="Garantía Total">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        Garantía Total
+      </div>
+      <div class="small-icon-item" title="Servicio Rápido">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        Servicio Rápido
+      </div>
+    </div>
+
+    <footer>
+      TU SOLUCIÓN TECNOLÓGICA INTEGRAL<br/>
+      ¡Visítanos! <a href="http://www.troyasupport.com" target="_blank" rel="noopener noreferrer">www.troyasupport.com</a>
+    </footer>
+  </div>
+
+  <!-- Botón WhatsApp -->
+  <button class="whatsapp-button" aria-label="Contactar por WhatsApp" 
+   onclick="window.open('https://wa.me/593988470355', '_blank')">
+    <svg class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M20.52 3.48a11.81 11.81 0 00-16.7 0c-4.65 4.66-4.93 12.12-.61 16.93l-1.94 5.41 5.55-1.79a11.85 11.85 0 0013.33-20.55zM12.01 19.86c-2.1 0-4.17-.62-5.91-1.79l-.41-.26-3.5 1.14 1.15-3.4-.27-.42a7.999 7.999 0 0112.18-10.06 7.97 7.97 0 012.36 5.78c0 4.5-3.62 8.12-8.01 8.01zm4.27-5.38c-.22-.11-1.29-.64-1.5-.71-.21-.07-.37-.11-.53.11s-.61.71-.75.86-.28.16-.52.05a6.44 6.44 0 01-1.91-1.18c-.71-.7-1.19-1.57-1.32-1.87-.13-.31-.01-.47.1-.59.11-.11.24-.28.37-.43.12-.14.16-.25.22-.42.07-.17.03-.31-.01-.43-.04-.12-.53-1.27-.73-1.74-.19-.44-.38-.38-.53-.39-.14-.01-.3-.01-.46-.01s-.43.06-.66.31c-.22.25-.85.83-.85 2.03 0 1.19.87 2.35.99 2.51.11.17 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.29-.53 1.48-1.04.18-.52.18-.97.13-1.07-.05-.1-.21-.16-.44-.27z"/>
+    </svg>
+    WhatsApp
+  </button>
+</body>
+</html>
